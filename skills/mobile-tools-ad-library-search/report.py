@@ -49,6 +49,7 @@ dialog a{color:#86dbb1}.notice{color:#c0c6d4;background:#2a2d40}
 .plot{display:block;width:100%;height:130px;color:#79d4a4;border-bottom:1px solid #474b60;background:repeating-linear-gradient(to top,transparent 0 31px,#3a3e50 32px)}
 .axis{display:flex;justify-content:space-between;color:#b8bdcb;font-size:11px;margin-top:5px}
 @media(max-width:760px){dialog{width:98vw}.detail{display:block}#detail-preview,.analysis{height:auto;overflow:visible;padding:16px}.creative-post{max-width:300px;margin-top:12px}.post-media img,.post-media video{max-height:34dvh}#detail-tabs{top:53px}.dialoghead{padding:10px 16px}.metrics,.panel{padding:12px}.post-copy{max-height:7em;overflow:auto}}
+.notice p{margin:0 0 12px}.notice .workspace-link{display:inline-block;background:#86dbb1;color:#142d22;border-radius:6px;padding:7px 12px;text-decoration:none;font-weight:600}.notice .workspace-link:hover{background:#a4edc9}
 </style>
 <main class="app"><header><div class="brand"><img src="data:image/png;base64,__LOGO__" alt="">Denote</div><nav class="tabs" aria-label="Category"></nav><label class="search"><select id="field" aria-label="Search field"><option value="all">All</option><option value="advertiser">Advertiser</option><option value="body">Ad copy</option></select><input id="query" type="search" placeholder="Filter this report by ad copy or advertiser" aria-label="Filter this report"></label></header><div class="summary" aria-live="polite"><span id="total"></span><span class="stamp" id="stamp"></span></div><div class="board" id="board"></div><p class="empty" hidden>No creatives match this view.</p></main>
 <dialog aria-label="Creative details"><div class="dialoghead"><button id="prev" aria-label="Previous ad">‹</button><span id="position"></span><button id="next" aria-label="Next ad">›</button><button id="close" aria-label="Close details">×</button></div><div class="detail"><div id="detail-preview"></div><div class="analysis"><nav class="tabs" id="detail-tabs" aria-label="Creative detail sections"></nav><div id="detail-content" aria-live="polite"></div></div></div></dialog>
@@ -142,12 +143,21 @@ function overview(row, detail) {
   return section;
 }
 
+function workspaceNotice(message) {
+  const box=make('div',null,'notice');
+  const link=make('a','Open Denote workspace ↗','workspace-link');
+  link.href='https://denote.net/workspace/ad-library';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  box.append(make('p',message),link);
+  return box;
+}
 function blockNotice(block) {
   if (block?.locked || block?.entitled === false) {
-    return make('p', data.public_preview ? 'Public preview · This section requires account access.' :
-      'This section is outside your current plan.', 'notice');
+    return workspaceNotice(data.public_preview && !activeRow?.detail_ticket ? 'This public preview uses anonymous access. Open the workspace with your Denote account.' :
+      'Your current plan does not include this section.');
   }
-  if (!block?.available) return make('p', 'No data reported for this creative.', 'notice');
+  if (!block?.available) return workspaceNotice('No data was returned for this creative.');
   return null;
 }
 
@@ -155,10 +165,10 @@ function trendPanel(block) {
   const notice = blockNotice(block);
   if (notice) return notice;
   const days = block.data?.days || [];
-  if (!days.length) return make('p', 'No daily scores reported.');
+  if (!days.length) return workspaceNotice('No daily scores reported.');
   const section=make('section'), chart=make('div');
   const points=days.filter(d=>d.value!=null && Number.isFinite(Number(d.value))).slice().sort((a,b)=>String(a.date_str).localeCompare(String(b.date_str)));
-  if(!points.length) return make('p','No daily scores reported.','notice');
+  if(!points.length) return workspaceNotice('No daily scores reported.');
   const max=Math.max(1,...points.map(d=>Number(d.value)));
   const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
   svg.setAttribute('viewBox','0 0 500 130');svg.setAttribute('preserveAspectRatio','none');svg.classList.add('plot');svg.setAttribute('aria-label','Daily popularity');
@@ -181,6 +191,7 @@ function dataTable(labels,rows){
 function relatedPanel(block) {
   const notice=blockNotice(block);if(notice)return notice;
   const section=make('section'),same=block.data?.same_material || [],variants=block.data?.different_text || [];
+  if(!same.length && !variants.length) return workspaceNotice('No related ads were returned for this creative.');
   section.append(panel('Same Material Other Advertisers',same.length?dataTable(
     ['Advertiser','Impressions','Network','Ad text','Days'],same.map(ad=>[ad.brand_name,ad.impression,ad.platform,ad.body||ad.message,ad.running_days])):make('p','No related advertisers reported.')),
     panel('Different Text Ads',variants.length?dataTable(['Headline','Ad text'],variants.map(ad=>[ad.title,ad.body||ad.message])):make('p','No text variants reported.')));
@@ -228,7 +239,7 @@ async function showTab(row, name) {
   } catch (error) {
     if (activeRow !== row || activeTab !== name) return;
     const retry = make('button','Retry'); retry.onclick=()=>showTab(row,name);
-    pane.replaceChildren(make('p',error.message,'notice'),retry);
+    pane.replaceChildren(workspaceNotice(error.message),retry);
   }
 }
 
