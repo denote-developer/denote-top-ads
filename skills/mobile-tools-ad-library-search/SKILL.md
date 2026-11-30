@@ -27,3 +27,5 @@ python3 "{baseDir}/report.py" SNAPSHOT.json OUTPUT.html
 ```
 
 Choose a fresh HTML filename in the host's user-accessible output directory. Attach the generated HTML or provide a clickable link to the actual file. In chat, use the user's language, give one short conclusion and a compact Markdown table with one row per returned category, the number of creatives on this page and the number of distinct named advertisers. For narrow searches, highlight a relevant advertiser if useful. Count from the response. Scope conclusions to the returned page. Leave the full creative list and previews in the report. On a failed search, report the error.
+
+The first click on a creative requests its Overview, Data Trend and Related Ads. The personal API key stays in the host. Each report ticket grants read access to one creative for up to 24 hours under the issuing account’s current plan. Deliver the file to the requesting user. Generate a fresh report when its tickets expire. Show available data and the returned plan or availability state.
