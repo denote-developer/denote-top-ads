@@ -1,3 +1,5 @@
+Con el respaldo de [Denote](https://denote.net/).
+
 # Denote Top Ads
 
 Encuentra anuncios populares, en ascenso y recién detectados de juegos y aplicaciones de utilidades para elegir creatividades para tu próxima campaña de captación.

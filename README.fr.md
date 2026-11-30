@@ -1,3 +1,5 @@
+Avec le soutien de [Denote](https://denote.net/).
+
 # Denote Top Ads
 
 Repérez les publicités populaires, en forte progression ou nouvellement détectées pour les jeux et les applications utilitaires afin de préparer votre prochain test d’acquisition.

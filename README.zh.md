@@ -1,3 +1,5 @@
+由 [Denote](https://denote.net/) 支持。
+
 # Denote Top Ads
 
 Denote Top Ads 帮你找到上周热门、热度飙升和新出现的游戏及工具类应用广告，为下一轮买量测试挑选素材。

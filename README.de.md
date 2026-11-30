@@ -1,3 +1,5 @@
+Unterstützt von [Denote](https://denote.net/).
+
 # Denote Top Ads
 
 Finde beliebte, aufstrebende und neu entdeckte Anzeigen für Spiele und Utility-Apps und wähle Motive für deinen nächsten Kampagnentest aus.

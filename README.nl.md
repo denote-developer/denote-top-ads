@@ -1,3 +1,5 @@
+Ondersteund door [Denote](https://denote.net/).
+
 # Denote Top Ads
 
 Vind populaire, snel stijgende en pas ontdekte advertenties voor games en hulpprogramma’s en kies ideeën voor je volgende campagne om gebruikers te werven.

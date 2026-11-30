@@ -1,3 +1,5 @@
+Powered by [Denote](https://denote.net/).
+
 # Denote Top Ads
 
 Find popular, fast-rising and newly spotted ads for games and utility apps, and use their creatives to plan your next user acquisition test.
